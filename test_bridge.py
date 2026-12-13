@@ -1,21 +1,30 @@
 #!/usr/bin/env python3
 """Send a sample timeline and callouts, or a DPS encounter, to the plugin.
 
-Requires the websockets package.
+Requires Python 3.11 or newer and websockets 17.4 or newer.
 """
 import argparse
 import asyncio
 import json
 import random
-import sys
+import re
 
 try:
+    from websockets import __version__ as websockets_version
     from websockets.asyncio.client import connect
     from websockets.exceptions import WebSocketException
 except ImportError:
-    print("This tool needs the websockets package:  pip install websockets",
-          file=sys.stderr)
-    raise SystemExit(1)
+    websockets_version = ""
+
+release = re.fullmatch(
+    r"(\d+)\.(\d+)(?:\.\d+)*(?:\.post\d+)?(?:\+[\w.]+)?",
+    websockets_version,
+)
+if release is None or tuple(map(int, release.groups())) < (17, 4):
+    raise SystemExit(
+        "Use Python 3.11 or newer with websockets 17.4 or newer.\n"
+        "Run python3 -m pip install -r requirements-bridge.txt"
+    )
 
 # Must match BridgeHost.ProtocolVersion.
 PROTOCOL_VERSION = 1

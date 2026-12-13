@@ -143,6 +143,14 @@ foreach (var flags in new[] { "2003", "4003", "6003" })
 
 {
     var eng = new MeterEngine(() => 0.0);
+    eng.Process(AddCombatant(Player, "Beast Master", "2B", "0"));
+    eng.SetInCombat(true, true);
+    eng.Process(Ability(Player, "Beast Master", Enemy, "Striking Dummy", "0003", "47280000"));
+    Check(eng.LiveSnapshot()!.Rows[0].Job == "BST", "03: hex job 2B maps to BST");
+}
+
+{
+    var eng = new MeterEngine(() => 0.0);
     eng.Process(AddCombatant(Enemy, "Striking Dummy", "22", "0"));
     eng.SetInCombat(true, true);
     eng.Process(Ability(Enemy, "Striking Dummy", "40000011", "Other Dummy", "0003", "47280000"));

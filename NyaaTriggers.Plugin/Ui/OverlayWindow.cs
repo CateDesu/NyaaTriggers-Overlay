@@ -171,7 +171,7 @@ internal abstract class OverlayWindow : Window
             3.0f);
     }
 
-    /// <summary>Defer saving drag geometry until lock or unload.</summary>
+    /// <summary>Capture drag geometry in memory for the next configuration save.</summary>
     private void CaptureGeometry()
     {
         var position = ImGui.GetWindowPos();

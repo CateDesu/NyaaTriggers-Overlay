@@ -147,7 +147,7 @@ internal sealed class StandaloneMeter : IDisposable
         this.wasLive = live;
     }
 
-    /// <summary>The next Update connects to the newly configured endpoint.</summary>
+    /// <summary>The next update that needs the standalone feed uses the configured endpoint.</summary>
     internal void Restart()
     {
         this.StopClient();
@@ -357,7 +357,7 @@ internal sealed class StandaloneMeter : IDisposable
                     break;
 
                 case "changezone":
-                    // A replayed zone must not clear held rows after a reconnect.
+                    // Preserve held rows when a reconnect replays the same zone.
                     var zoneId = ReadLong(root, "zoneID");
                     if (zoneId == 0)
                     {

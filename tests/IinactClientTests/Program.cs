@@ -63,7 +63,7 @@ internal static class KeepaliveChecks
 
         var heartbeat = await session.Heartbeat();
         Console.WriteLine($"Production heartbeat opcode: {heartbeat.Opcode}");
-        // Simulate NetCoreServer 8.0.7's prefix. No live IINACT runs in this test.
+        // Simulate NetCoreServer 8.0.7's two-byte pong prefix.
         session.Wire.Send(10, [0, 0, .. heartbeat.Payload]);
         await session.Text(Damage);
         session.ExpirePing();
@@ -98,7 +98,7 @@ internal static class KeepaliveChecks
         Check(session.Socket.State == WebSocketState.CloseReceived &&
               session.Client.Status == "IINACT feed closed the connection.",
             "a peer close still ends the production receive loop");
-        // Hand off the session marker that RunAsync's finally sends to the owner.
+        // RunAsync normally invokes onSessionEnd in finally.
         ((Action)Field(session.Client, "onSessionEnd")!)();
         host.Update();
         Check(host.Dps.Ended && host.Dps.Id == id && host.Dps.Rows.Single().Stats?.Damage == 300 &&

@@ -2,7 +2,7 @@
 
 ## Build
 
-Requires .NET SDK 10.0.114 or a later patch and Dalamud API 15 assemblies. The SDK uses
+Requires .NET SDK 10.0.115 or a later patch and Dalamud API 15 assemblies. The SDK uses
 `~/.xlcore/dalamud/Hooks/dev/` on Linux, or set `DALAMUD_HOME` to the assemblies directory.
 
 ```sh
@@ -12,9 +12,12 @@ dotnet build NyaaTriggers.Plugin/NyaaTriggers.Plugin.csproj -c Release
 Output: `NyaaTriggers.Plugin/bin/Release/NyaaTriggers.dll` and `NyaaTriggers/latest.zip`
 inside the same release directory.
 
-Dalamud uses its own .NET runtime. Keep XIVLauncher and Dalamud updated to
-receive runtime security fixes. The minimum patched runtime is 10.0.14.
-Building the plugin does not replace that runtime.
+SDK 10.0.115 includes Microsoft's .NET 10.0.15 security update.
+[SDK release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.15/10.0.115.md)
+
+XIVLauncher installs the runtime that hosts Dalamud and its plugins. As of
+December 1, 2026, the stable Dalamud track specifies .NET 10.0.14.
+[Dalamud track configuration](https://github.com/goatcorp/dalamud-declarative/blob/99d0bae9974ced4d932c214227738e0db4c167fc/config.yaml#L3-L9)
 
 ## Run locally
 
@@ -23,8 +26,14 @@ Building the plugin does not replace that runtime.
 2. Enable **NyaaTriggers** under `/xlplugins` → **Dev Tools** → **Installed Dev Plugins**.
 3. Open settings with `/nyaa`. Use `/nyaa lock` to toggle placement.
 
+The sample bridge requires Python 3.11 or newer and `websockets` 17.4 or newer.
+Install its dependency from the repository root into your Python environment.
+
+```sh
+python3 -m pip install -r requirements-bridge.txt
+```
+
 `python3 test_bridge.py` sends sample timelines and callouts. Add `--dps` for meter data.
-Requires the Python `websockets` package.
 
 ## Test
 

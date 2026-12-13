@@ -40,7 +40,7 @@ internal sealed partial class DpsWindow : OverlayWindow
 
     private bool wasLocked;
 
-    /// <summary>Original DPS ranks for filtered or sorted rows.</summary>
+    /// <summary>Incoming ranks before display filtering and sorting.</summary>
     private readonly List<int> keptRanks = new();
 
     internal DpsWindow(Configuration config, BridgeHost bridge, ScaledFonts fonts, MeterSettings? settings = null)
@@ -151,7 +151,7 @@ internal sealed partial class DpsWindow : OverlayWindow
             + ImGui.GetStyle().WindowPadding.Y;
     }
 
-    /// <summary>Pin self before truncating, retaining DPS ranks.</summary>
+    /// <summary>When enabled, pin the local player before truncating and preserve incoming ranks.</summary>
     private IReadOnlyList<DpsRow> FilterRows(IReadOnlyList<DpsRow> rows)
     {
         var max = this.Meter.DpsStyle == DpsMeterStyle.Kagerou && this.Meter.DpsKagerouTab == KagerouTab.Alliance
@@ -454,13 +454,11 @@ internal sealed partial class DpsWindow : OverlayWindow
         var barSkew = this.HorizonSkew() * barHeight;
         var iconSize = Math.Clamp(this.Meter.DpsHorizIconSize, 8.0f, 64.0f) * scale;
 
-        // Leave room above the bar for icons.
         var iconOverhang = showIcons ? iconSize * 0.25f : 0.0f;
         var nameBand = showNames ? lineHeight + (3.0f * scale) : 0.0f;
         var barTop = origin.Y + Math.Max(nameBand, iconOverhang + scale);
         var stripHeight = Math.Max(2.0f * scale, 1.5f);
 
-        // Keep the share strip below the icon.
         var iconBottom = showIcons ? barTop - iconOverhang + iconSize : barTop;
         var cellBottom = Math.Max(barTop + barHeight, iconBottom);
         var stripTop = cellBottom + scale;

@@ -390,7 +390,7 @@ class ReleaseChannelTests(unittest.TestCase):
         for workflow in [publish, prune]:
             self.assertIn("concurrency:\n  group: release-publication\n  cancel-in-progress: false", workflow)
             self.assertIn("run: python3 tools/release_channel.py prune", workflow)
-            self.assertIn("uses: actions/checkout@v4", workflow)
+            self.assertIn("uses: actions/checkout@v7.0.1", workflow)
         self.assertIn("run: python3 tools/release_channel.py publish", publish)
         self.assertIn("python3 tests/test_release_channel.py", publish)
         self.assertIn("dotnet run --project tests/OverlayRegressionTests", publish)

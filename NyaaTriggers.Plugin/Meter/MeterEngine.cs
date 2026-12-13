@@ -71,6 +71,7 @@ internal sealed class MeterEngine
         { 25, "BLM" }, { 26, "ACN" }, { 27, "SMN" }, { 28, "SCH" }, { 29, "ROG" }, { 30, "NIN" },
         { 31, "MCH" }, { 32, "DRK" }, { 33, "AST" }, { 34, "SAM" }, { 35, "RDM" }, { 36, "BLU" },
         { 37, "GNB" }, { 38, "DNC" }, { 39, "RPR" }, { 40, "SGE" }, { 41, "VPR" }, { 42, "PCT" },
+        { 43, "BST" },
     };
 
     private readonly Func<double> clock;
@@ -94,7 +95,7 @@ internal sealed class MeterEngine
 
     private static double DefaultClock() => Environment.TickCount64 / 1000.0;
 
-    /// <summary>Called synchronously with final display rows, or null for an empty display.</summary>
+    /// <summary>Called synchronously with the final snapshot, including for an empty encounter.</summary>
     internal Action<OverlaySnapshot?>? OnEncounterEnd { get; set; }
 
     internal bool HasLiveEncounter => this.current != null;
@@ -940,7 +941,7 @@ internal sealed class MeterEngine
     private readonly record struct Effect(
         EffectKind Kind, int Amount, bool Crit, bool Dh, bool Reflected = false, bool AtSource = false);
 
-    /// <summary>Duration ends at last activity. LastDamage controls only display idle handling.</summary>
+    /// <summary>Final duration ends at the last activity. LastDamage marks a damaging pull and sets the live idle deadline.</summary>
     private sealed class Encounter
     {
         internal string Id { get; } = Guid.NewGuid().ToString("N");

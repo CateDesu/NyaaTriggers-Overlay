@@ -853,7 +853,7 @@ internal class MeterSettings
 
     public bool DpsShowDeaths { get; set; }
 
-    /// <summary>Keep final rows until damage starts on the next pull or the zone changes.</summary>
+    /// <summary>Keep final rows through damage-free pulls until new damage or a display reset.</summary>
     public bool DpsHoldLast { get; set; } = true;
 
     /// <summary>Supports {title}, {duration} and {dps}. Empty uses the default layout.</summary>

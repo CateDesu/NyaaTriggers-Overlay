@@ -874,7 +874,6 @@ internal sealed class ConfigWindow : Window
         }
     }
 
-    /// <summary>Apply live. Save when editing ends.</summary>
     private void TextInput(string label, string hint, Func<string> get, Action<string> set)
     {
         var value = get();

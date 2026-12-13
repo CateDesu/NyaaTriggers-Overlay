@@ -56,7 +56,7 @@ internal sealed class WebSocketServer : IDisposable
     private readonly List<TcpListener> listeners = new();
     private readonly List<Task> acceptTasks = new();
 
-    /// <summary>Retain sessions until both receive and send tasks finish.</summary>
+    /// <summary>Track sessions for cleanup and the bounded shutdown wait.</summary>
     private readonly ConcurrentDictionary<Session, Task> sessions = new();
 
     /// <summary>Register under the disposal lock so new tasks cannot miss the shutdown wait.</summary>
@@ -957,7 +957,7 @@ internal sealed class WebSocketServer : IDisposable
             });
         }
 
-        /// <summary>Connection accept order, used for ownership and eviction.</summary>
+        /// <summary>Session registration order, used for ownership and eviction.</summary>
         internal long Sequence { get; }
 
         internal Stream Stream { get; }
