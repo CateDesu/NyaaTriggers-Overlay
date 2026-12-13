@@ -2,7 +2,7 @@
   "Name": "NyaaTriggers",
   "InternalName": "NyaaTriggers",
   "Author": "CateDesu",
-  "Punchline": "In-game timeline bars and alert callouts for NyaaTriggers.",
+  "Punchline": "In-game timelines, callouts, and DPS meters for NyaaTriggers.",
   "Description": "Companion plugin for the NyaaTriggers program.\n\n/nyaa -> Open plugin settings. /nyaa lock -> Toggles the overlay lock.",
   "RepoUrl": "https://github.com/CateDesu/NyaaTriggers-Overlay",
   "ApplicableVersion": "any",

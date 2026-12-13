@@ -48,6 +48,7 @@ env -u DISPLAY -u WAYLAND_DISPLAY dotnet run --project tests/HeadlessDpsTests
 env -u DISPLAY -u WAYLAND_DISPLAY dotnet run --project tests/OverlayRegressionTests
 python3 tests/test_release_version.py
 python3 tests/test_release_channel.py
+python3 tests/test_discord_notification.py
 ```
 
 Drawing tests use recording adapters. Check native rendering in game.

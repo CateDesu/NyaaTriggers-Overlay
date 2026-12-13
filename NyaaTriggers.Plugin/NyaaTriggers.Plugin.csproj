@@ -7,7 +7,7 @@
     <Version>0.2.0.0</Version>
     <Authors>CateDesu</Authors>
     <Company />
-    <Description>Draws NyaaTriggers' timeline bars and alert callouts inside the game.</Description>
+    <Description>Draws NyaaTriggers timelines, callouts, and DPS meters inside the game.</Description>
     <Copyright />
     <PackageProjectUrl>https://github.com/CateDesu/NyaaTriggers-Overlay</PackageProjectUrl>
   </PropertyGroup>
